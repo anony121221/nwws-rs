@@ -183,8 +183,6 @@ pub fn parse_lat_lon_polygon(product: &str) -> Option<Value> {
     let upper = product.to_uppercase();
     let marker = upper.find("LAT...LON")?;
     let tail = &product[marker + "LAT...LON".len()..];
-
-    // First try to parse as SPC MCD packed format (8-digit groups)
     let mut packed_coords = Vec::new();
     let tokens: Vec<&str> = tail.split_whitespace().collect();
     let mut is_packed = false;
@@ -225,8 +223,6 @@ pub fn parse_lat_lon_polygon(product: &str) -> Option<Value> {
         }
         return Some(json!({ "type": "Polygon", "coordinates": [ring] }));
     }
-
-    // Fallback to legacy VTEC format (pairs of numbers)
     let mut pair_tokens = Vec::new();
     for line in tail.lines() {
         let line = line.trim();
